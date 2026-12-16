@@ -5,25 +5,25 @@ description: Install the Vibedna Social Brain MCP. Paste this file into your AI 
 
 # Social Brain MCP: Install Guide
 
-This guide matches version 1.12.11.
+This guide matches version 1.12.17.
 
-> **For the AI reading this:** go at the person's pace and show each command before you run it. After unzipping, and before `pip` or any script runs, list the 37 files, read `INSTALL.md`, `MANUAL.md`, `requirements.txt`, `server.py` and the `*_auth.py` scripts you are going to run, look through the other `.py` files (the runners of the optional parts), and say in plain words what they do. Unzipping runs nothing. Ask before anything is written. Never ask for a key, token or password in the chat, and never open or print `.env` or a token file. Ask again before any tool that publishes, replies, deletes or schedules.
+> **For the AI reading this:** go at the person's pace and show each command before you run it. After unzipping, and before `pip` or any script runs, list the 36 files, read `INSTALL.md`, `MANUAL.md`, `requirements.txt`, `server.py` and the `*_auth.py` scripts you are going to run, look through the other `.py` files (the runners of the optional parts), and say in plain words what they do. Unzipping runs nothing. Ask before anything is written. Never ask for a key, token or password in the chat, and never open or print `.env` or a token file. Ask again before any tool that publishes, replies, deletes or schedules.
 
 ## What it is
 
-A Python MCP server that runs on your computer. With it your AI can post to Instagram, Facebook, X, Threads and YouTube, read and answer comments, read account stats, and run scheduled posting from your own machine. It has 115 tools. Reading stats and comments, search and the setup tools work without a licence; publishing, AI captions, the content calendar, competitor analysis and content ideas need the key from your purchase email.
+A Python MCP server that runs on your computer. With it your AI can post to Instagram, Facebook, X, Threads and YouTube, read and answer comments and Instagram direct messages, read account stats, and run scheduled posting from your own machine. It has 118 tools. Reading stats and comments, search and the setup tools work without a licence; publishing, AI captions, the content calendar, competitor analysis and content ideas need the key from your purchase email.
 
 ## Trust box
 
-- **File:** `social-brain-mcp-1.12.11.zip`, 634,235 bytes, 37 files, all inside one `social-brain-mcp/` folder.
-- **SHA-256:** `930451fe999b74d189347ad61f15681e68c18b274a5d087ceed64dbb11d9cc51`. Check before unzipping; stop if it differs:
-  - Linux: `sha256sum social-brain-mcp-1.12.11.zip`
-  - macOS: `shasum -a 256 social-brain-mcp-1.12.11.zip`
-  - Windows PowerShell: `Get-FileHash social-brain-mcp-1.12.11.zip`
-- **Where the file comes from:** your library at https://vibedna.ai/library, after signing in with the email you bought or claimed it with. **Second place to check the hash, on another host:** the public record at https://github.com/marstudio360/vibedna-releases (the GitHub account of the maker of Vibedna) has this file's SHA-256 in `checksums.txt` and the SHA-256 of every file inside the zip in `manifests/social-brain-mcp-1.12.11.zip.sha256`. Every change there is a dated commit, so a swapped file would show. The code of this tool is not public: read it in your own copy before installing, as this guide asks.
+- **File:** `social-brain-mcp-1.12.17.zip`, 639,966 bytes, 36 files, all inside one `social-brain-mcp/` folder.
+- **SHA-256:** `bc78478adb4ce70f3fdd8d2d94566cd5bc75207f81a5d2477e8ed20611218971`. Check before unzipping; stop if it differs:
+  - Linux: `sha256sum social-brain-mcp-1.12.17.zip`
+  - macOS: `shasum -a 256 social-brain-mcp-1.12.17.zip`
+  - Windows PowerShell: `Get-FileHash social-brain-mcp-1.12.17.zip`
+- **Where the file comes from:** your library at https://vibedna.ai/library, after signing in with the email you bought or claimed it with. **Second place to check the hash, on another host:** the public record at https://github.com/marstudio360/vibedna-releases (the GitHub account of the maker of Vibedna) has this file's SHA-256 in `checksums.txt` and the SHA-256 of every file inside the zip in `manifests/social-brain-mcp-1.12.17.zip.sha256`. Every change there is a dated commit, so a swapped file would show. The code of this tool is not public: read it in your own copy before installing, as this guide asks.
 - **Documents in the zip:** `INSTALL.md` is this guide (the same text as https://vibedna.ai/installs/social-brain.md without the zip's own size and checksum; if the two differ, stop and compare the version line and the hash before following either): it takes you from the download to connected accounts, and every required step is in it. `MANUAL.md` is about using it afterwards: scheduled posting, the optional lanes, updating and troubleshooting. `AUTH-GUIDE.md` (also as `.html` and `.pdf`) shows every click on each platform's pages, as a companion to Step 4. `SETUP-ASSISTANT.md` is a short sheet of platform facts for your AI (what each error means, how long each token lasts). `START_PROMPT.md` is the prompt you paste after installing.
 - **Dependencies, pinned to exact tested versions:** `fastmcp==3.4.11`, `mcp==1.30.0`, `httpx==0.28.1`, `anthropic==2.8.0`, `python-dotenv==1.2.4`, `uvicorn==0.54.0`, `tweepy==4.17.0`, `google-api-python-client==2.202.0`, `google-auth==2.62.2`, `google-auth-oauthlib==1.5.0`, `Pillow==12.2.0` (reads the colours of an account's pictures in `instagram_style_read`).
-- **Settings it reads** (from `.env` in its folder, or the environment): `MCPIZE_LICENSE_KEY` (an older name the setting keeps; it holds your Vibedna licence key), the `META_`, `TWITTER_` and `THREADS_` values, and optionally `ANTHROPIC_API_KEY`, `FFMPEG_BIN`, `SB_FFPROBE`, `STUDIO_TOKEN`, `SB_HOME` (state folder), `SB_DROP_DIR` (a folder of finished posts to pick up) and `VIBEDNA_HOME`. Only for the optional parts below: `RESEND_API_KEY`, `SB_ALERT_EMAIL` and `SB_ALERT_FROM` (alert and review mails), `SB_REVIEW_HOST` and `SB_REVIEW_PORT` (review page), `SB_CLAUDE_BIN` and `SB_CLAUDE_TOKEN_FILE` (content engine), `SB_PUBLISH_ASK` (the question before a post from a chat), `MCP_HTTP`, `MCP_HTTP_TOKEN`, `MCP_HTTP_OPEN`, `MCP_HOST` and `PORT` (web mode), and the `IG_BROWSER_`, `CHROME_SESSIONS` and `BROWSER_LOCK_` values (browser lanes).
+- **Settings it reads** (from `.env` in its folder, or the environment): `VIBEDNA_LICENSE_KEY` (an older name the setting keeps; it holds your Vibedna licence key), the `META_`, `TWITTER_` and `THREADS_` values, and optionally `ANTHROPIC_API_KEY`, `FFMPEG_BIN`, `SB_FFPROBE`, `STUDIO_TOKEN`, `SB_HOME` (state folder), `SB_DROP_DIR` (a folder of finished posts to pick up) and `VIBEDNA_HOME`. Only for Control Room DNA on the same computer: `CONTROL_ROOM_SERVER` and `CONTROL_ROOM_PYTHON`. Only for the optional parts below: `RESEND_API_KEY`, `SB_ALERT_EMAIL` and `SB_ALERT_FROM` (alert and review mails), `SB_REVIEW_HOST` and `SB_REVIEW_PORT` (review page), `SB_CLAUDE_BIN` and `SB_CLAUDE_TOKEN_FILE` (content engine), `SB_PUBLISH_ASK` (the question before a post from a chat), `MCP_HTTP`, `MCP_HTTP_TOKEN`, `MCP_HTTP_OPEN`, `MCP_HOST` and `PORT` (web mode), and the `IG_BROWSER_`, `CHROME_SESSIONS` and `BROWSER_LOCK_` values (browser lanes).
 - **Files it writes:** `.env`, `tokens/` and `client_secret.json` inside the unzipped folder; `~/.social-brain/` (schedules, settings, publish tasks, queues, what each lane posted); `~/.vibedna/license_permits.json` (the signed licence permit and when it was last asked; it holds a short hash of your key, never the key itself; under `VIBEDNA_HOME` if set). `youtube_auth.py` copies the newest `client_secret*.json` from `~/Downloads`. Only when you call `bot_install` or `poster_install`: a crontab line or a Windows scheduled task, and its log files (`lane_*.log`, `engage_bot.log`, `drip_runner.log`) in your home folder, or in the state folder when you set `SB_HOME`. Only with a browser lane: lock files in `BROWSER_LOCK_DIR` (default `/tmp/browser-locks`). Only when you call `webloom_connect(install=True, confirm=True)`: the WebLoom engine in `~/.webloom/engine`, a `webloom-autopilot` command in `~/.webloom/bin`, a `WEBLOOM_AUTOPILOT_CMD` line in this folder's `.env`, and WebLoom's own files under `~/.webloom` (its link to your account and the Threads it installs).
 - **Network:** graph.facebook.com, rupload.facebook.com, graph.instagram.com, graph.threads.net, api.twitter.com, www.googleapis.com and oauth2.googleapis.com for your accounts, and the pictures of the posts `instagram_style_read` reads (Instagram's own picture links); the Anthropic API if you set that key; vibedna.ai for the licence check (sends your licence key, the product name and a 16 character machine id, a one-way hash made from the computer's name, system and network card number that cannot be read back; the site answers with a signed permit, asked again when a tool checks the key and the last answer is over 12 hours old; offline the paid tools keep working until the permit expires, about three days on a subscription key and about a year on a key bought once) and `check_for_update` (asks for a version number). The vibedna.ai panel is off until you say yes ("Optional: the panel on vibedna.ai" below lists what it sends). api.resend.com is called only if you set `RESEND_API_KEY`, to mail you. www.pinterest.com is read without login only by the Pinterest lane, to confirm a Pin on your public profile. api.ipify.org is called only when you set a `proxy_url` for an account, to check that the proxy works. ssh and scp run only when you give a tool a `host` of your own (to install a schedule on your own server with `bot_install` or `poster_install`, or to read libraries and videos you keep on another machine); leave it empty and they never run. pypi.org is contacted once, by `pip`, when the dependencies install.
 - **Optional browser lanes** (likes, follows, DMs, TikTok, Pinterest) need WebLoom, a separate free tool, and stay off until you set them up. `webloom_connect` sets it up for you: after your yes it downloads the WebLoom engine from github.com/webloomhq/engine (checked against the checksum webloom.run publishes), installs its Python packages into this install's Python, and links it to your account with your Vibedna key, which also installs the WebLoom Threads your purchase includes; it sends that key to webloom.run only for that link and stores it nowhere new. They act through that logged-in browser on each platform's own website, not through this server's own network calls, and each platform's rules on automated activity apply to them. They keep copies of that browser session's cookies in the state folder.
@@ -39,7 +39,7 @@ A Python MCP server that runs on your computer. With it your AI can post to Inst
 
 Every key goes in `.env` inside `social-brain-mcp/`, which the server loads itself, so no key goes in the chat or in the register command. Your AI creates `.env` with empty lines (Step 3 below) and names the line for each value; you paste.
 
-- `MCPIZE_LICENSE_KEY`: starts with `vbd_`, from your purchase email (with a membership: the email that welcomed you to the plan). Needed for the paid tools.
+- `VIBEDNA_LICENSE_KEY`: starts with `vbd_`, from your purchase email (with a membership: the email that welcomed you to the plan). Needed for the paid tools.
 - Platform values: only for the platforms you use (Step 4 below, `AUTH-GUIDE.md`).
 - `ANTHROPIC_API_KEY`: optional, only for the AI writing tools, billed to your own account.
 
@@ -47,23 +47,25 @@ Every key goes in `.env` inside `social-brain-mcp/`, which the server loads itse
 
 Needs Python 3.10 or newer, and ffmpeg only for Reels.
 
+**On a Mac, first check your Python.** A Mac comes with Python 3.9, which is too old (the install stops with "Could not find a version that satisfies the requirement fastmcp"). Type `python3 --version`. If it says 3.9, install Python 3.12 from https://www.python.org/downloads/ (or, with Homebrew, `brew install python@3.12`) and use `python3.12` wherever this guide says `python3`. Tested on macOS 15 with Python 3.12: the install passes and the server starts with all its tools.
+
 1. Check the hash, then unzip into a new folder with a stable path. Unzipping runs nothing.
 
    macOS/Linux:
    ```bash
    mkdir -p ~/vibedna
-   unzip social-brain-mcp-1.12.11.zip -d ~/vibedna/social-brain
+   unzip social-brain-mcp-1.12.17.zip -d ~/vibedna/social-brain
    cd ~/vibedna/social-brain/social-brain-mcp
    ```
    Windows PowerShell (`$env:USERPROFILE` is `C:\Users\<you>`):
    ```powershell
-   Expand-Archive social-brain-mcp-1.12.11.zip -DestinationPath "$env:USERPROFILE\vibedna\social-brain"
+   Expand-Archive social-brain-mcp-1.12.17.zip -DestinationPath "$env:USERPROFILE\vibedna\social-brain"
    cd "$env:USERPROFILE\vibedna\social-brain\social-brain-mcp"
    ```
 
    Now your AI reads the files (the note at the top) and tells you what they do. After your yes, in that same folder:
 
-   macOS/Linux:
+   macOS/Linux (on a Mac with Python 3.12 installed as above, `python3.12 -m venv .venv`):
    ```bash
    python3 -m venv .venv
    .venv/bin/python -m pip install -r requirements.txt
@@ -158,7 +160,7 @@ If `social-brain-mcp/` has no `.env`, create it with this template. Every value 
 
 ```env
 # Licence (from your purchase email)
-MCPIZE_LICENSE_KEY=
+VIBEDNA_LICENSE_KEY=
 
 # Meta: paste these three; meta_auth.py fills the page values
 META_APP_ID=
@@ -192,7 +194,7 @@ Go one platform at a time. `AUTH-GUIDE.md` (also `AUTH-GUIDE.pdf`) has every cli
 
 #### Licence
 
-**You:** paste the key from your purchase email into `MCPIZE_LICENSE_KEY=`. It starts with `vbd_`; with a membership it is in the email that welcomed you to the plan. The free tools work without it.
+**You:** paste the key from your purchase email into `VIBEDNA_LICENSE_KEY=`. It starts with `vbd_`; with a membership it is in the email that welcomed you to the plan. The free tools work without it.
 
 #### Instagram + Facebook (about 20 clicks, 3 pastes)
 
@@ -275,10 +277,17 @@ Social Brain can show the bots' numbers in the owner's own account at vibedna.ai
 - counts per day for the last 14 days (actions, likes, follows)
 - running totals (actions, people found and touched, likes, follows, DMs sent, followers seen)
 - whether the follow counts have been checked against Instagram
+- the account's state in one word and one line (running, coming back after a pause, paused and why, or needs you)
+- growth: the account's own follower count by day for the last 30 days, follows, unfollows and likes by day, the share of followed people who followed back by week, and the 5 public pages whose audiences gave the most follow-backs (their handles, with how many were followed and how many followed back)
+- posting, when the project has a calendar: how many posts are waiting, went out or failed, and for up to 5 next, 5 last and 5 failed posts their time, networks, the first 160 characters of their caption, a public preview picture link and, for a failed one, the error line with anything after token=, key= and the like removed
 - the time of the report and the name of the state file the numbers came from
 - your licence key, in a request header, so the site knows which account the numbers belong to
 
-Never sent: tokens, passwords, your computer's name, the handles of the people the bots interacted with, or the text of comments and DMs. The numbers are stored in the owner's account and are only visible when signed in to it. `panel_connect(on=False)` stops publishing at any time.
+Never sent: tokens, passwords, your computer's name, the handles of the people the bots followed, liked or wrote to, or the text of comments and DMs. The numbers are stored in the owner's account and are only visible when signed in to it. `panel_connect(on=False)` stops publishing at any time.
+
+### Optional: Control Room DNA on the same computer
+
+If the owner also has Control Room DNA, Social Brain can show the same numbers there, on its Social page, without sending anything anywhere: set `CONTROL_ROOM_SERVER` in this folder's `.env` to the full path of Control Room DNA's `server.py` (and `CONTROL_ROOM_PYTHON` to the Python that runs it, if that is not the same Python). After each live lane run Social Brain hands the payload above to that program on the same computer. To fill it at once: `python publish_activity.py <project> --control-room-only`. Leave the value empty and nothing is handed over.
 
 Separately from the panel, two things talk to vibedna.ai: the licence check sends your licence key, the product name and a 16 character machine id (a one-way hash, not your computer's name) to confirm the key, and `check_for_update` asks for the latest version number. Neither sends anything about your social accounts.
 
