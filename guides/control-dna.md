@@ -3,13 +3,13 @@ name: control-dna-install
 description: Install Control Room DNA, the control app for your online business plus the readings that measure it. It runs on your own computer or server and opens on your phone and PC: a live view of who is on your site right now (a control room board in a terminal look, or an animated pixel-art store), a live feed of sales, taps on buy, payments opened and left, leads and ad visitors, a dashboard with your monthly goal, sales, ads, visitors and health, phone alerts, and an MCP so your AI reads the same numbers. Paste this file into your AI chat and ask it to install it. Your AI follows the steps below, shows every change first, and asks before it writes anything.
 ---
 
-# Control Room DNA 3.1.0: install
+# Control Room DNA 3.2.0: install
 
 Control Room DNA was called Control DNA until 2.0.0. Only the name you read changed: the folder `control-dna`, the Python package `controldna`, the home folder `~/.control-dna/`, the `CONTROL_DNA_*` names, the `control-dna` entry of your AI app, the tracker, the hooks and every address stay the same, so a copy you already set up keeps working as it is.
 
-Control Room DNA 3.1.0 is the one app and the one MCP to see and run every business you have at once. Its first screen, **Businesses**, shows the money of today from all your businesses, the ad spend and the profit, and one card per business (store, ebook, music label, freelance, affiliate, and as many more of each kind as you open, like a second store beside the first) with its AI team at work in a live office: who is at their desk, what each one is doing, and the questions that wait for you. Tap a business to see its office big, its money today and this week, its feed, and to give its team a task. The growth systems (Ads, Social, AI Company) sit under them as rows, and each opens a page of its own; the Social System's page shows every account with its followers, follow-backs, work done, best source pages and posting calendar. It reads the teams from the AI Company System when you have it, and each business tells the app how it is doing with one command line (section 20).
+Control Room DNA 3.2.0 is the one app and the one MCP to see and run every business you have at once. Its first screen, **Businesses**, shows the money of today from all your businesses, the ad spend and the profit, then **your brands** (each of your stores with its own Meta ad account: tap one for its sales today and this month, its ads and its profit) and **one office per System you own** (Store, Ads, Social, Ebook, Music, Freelance, Affiliate, AI Company), each with the basic loop that System runs and its own numbers. The Ads office shows every ad of every brand with its spend today, over 7 days and this month, the purchases Meta credits to it and its profit, read from your own ad account. The Social office shows every account with its followers, follow-backs, work done, best source pages and posting calendar. The AI Company office is where your AI team works: who is at their desk, what each one is doing, and the questions that wait for you. Each business tells the app how it is doing with one command line (sections 20 and 21).
 
-It is still the live room of your store: a control app for your online store plus the readings that measure it, in one package. The app runs on your own computer or server and opens on your phone and PC: a live view of who is on your site right now, in one of two skins (a control room board in a dark monospace look, or an animated pixel-art store), a live feed of sales, taps on buy, payments opened and left, leads, ad visitors and your own posted lines, a dashboard grouped the way an owner looks at a business (Vision, To look at, Sales, Ads, Visitors, Emails, Customers, Costs, Achievements, Health), a People tab that keeps one record per customer (what they bought, what they did, your notes, tags and follow-ups, saved segments and a CSV download), custom pages, and phone alerts. Its MCP server gives your AI 46 tools: it sees every business at once and gives a team a task, reads the same numbers, answers the same questions the same way every day (real sales next to ad spend, where buyers leave the payment, which version of a test wins, what happened to people who left an email, how a list mail did), keeps your own notes on each customer, and builds what you look at: the dashboard layout, number cards fed by any script, lines on the live feed, alert rules, the pages of the phone app and its look and skin.
+It is still the live room of your store: a control app for your online store plus the readings that measure it, in one package. The app runs on your own computer or server and opens on your phone and PC: a live view of who is on your site right now, in one of two skins (a control room board in a dark monospace look, or an animated pixel-art store), a live feed of sales, taps on buy, payments opened and left, leads, ad visitors and your own posted lines, a dashboard grouped the way an owner looks at a business (Vision, To look at, Sales, Ads, Visitors, Emails, Customers, Costs, Achievements, Health), a People tab that keeps one record per customer (what they bought, what they did, your notes, tags and follow-ups, saved segments and a CSV download), custom pages, and phone alerts. Its MCP server gives your AI 50 tools: it sees every business at once and gives a team a task, reads the same numbers, answers the same questions the same way every day (real sales next to ad spend, where buyers leave the payment, which version of a test wins, what happened to people who left an email, how a list mail did), keeps your own notes on each customer, and builds what you look at: the dashboard layout, number cards fed by any script, lines on the live feed, alert rules, the pages of the phone app and its look and skin.
 
 It works on its own: no other tool, account or service of ours is needed, and no AI is needed to run the app. Everything it keeps lives in `~/.control-dna/` on your machine (change the folder with the `CONTROL_DNA_HOME` environment variable).
 
@@ -21,9 +21,9 @@ It works on its own: no other tool, account or service of ours is needed, and no
 control-dna/
   INSTALL.md            this guide
   START_PROMPT.md       the prompts to paste into your AI
-  VERSION               3.1.0
+  VERSION               3.2.0
   requirements.txt      the mcp package for the MCP server
-  server.py             the MCP server (46 tools)
+  server.py             the MCP server (50 tools)
   license_gate.py       the licence check
   controldna/           the app and the readings (Python standard library only)
     __init__.py  __main__.py  app.py  auth.py  builder.py  businesses.py  collect.py  config.py  crm.py  demo.py  icons.py
@@ -345,7 +345,7 @@ Any AI app that runs MCP servers. The server is one file, started with Python:
 
 Type your licence key between the empty quotes yourself (never into a chat). If your keys file is not in `~/.control-dna/`, add `"CONTROL_DNA_HOME": "/that/folder"` to the same `env`. The AI team settings (`AI_COMPANY_HOME`, `AI_COMPANY_OUT`, `AI_COMPANY_ENGINE`, `AI_COMPANY_APP_URL`, section 20) go in the keys file, where the app and the tools both read them. Restart the AI app, then ask your AI to run `setup_status`. Without an AI app every tool also runs from the command line and prints JSON, for example `python server.py --ask today` or `python server.py --ask payment_dropoff days=7`.
 
-The 46 tools:
+The 50 tools:
 
 | Tool | Answers or does |
 |---|---|
@@ -353,6 +353,10 @@ The 46 tools:
 | `business_detail` | one business or engine: status, money today and this week, every employee and what each is doing, its feed; for the store also the store live |
 | `business_report` | a business, its Director or a script tells the app its status, what it just did and its number; with `kind` and `name` it opens another business of a kind (section 20) |
 | `team_task` | puts a task (title, done when, purpose) first on a business's AI team board, through the AI Company engine; nothing is sent, published or spent |
+| `brands_overview` | every brand with its sales today and this month, its ad spend, the purchases Meta credits to its ads, the profit of its ads and the brand's profit, and the Systems you own |
+| `brand_ads` | every ad of one brand from its own ad account: status, spend today, 7 days and this month, purchases, their value and profit; read only |
+| `set_brand` | adds a brand or gives one its name, Meta ad account and the keys-file line of its token; or takes a brand off |
+| `systems_owned` | the Systems you own, so the home shows only their offices |
 | `setup_status` | what is set up and connected (names only, never a key), whether the app runs, which source every reading uses and whether it works, what is left to do |
 | `set_business` | goal, site origins, rooms, currency, time zone, public address, your own emails, ad countries, alert contact, keeping full emails |
 | `set_look` | the business name, accent colour, store sign text, app icon (shop, bag, chart, star, cup, bolt) and skin (terminal or pixel) |
@@ -551,13 +555,13 @@ For example: bought the shirt and never the bundle is `{"bought": "shirt", "not_
 
 **Plans count in sales per campaign (2.2.3).** With `STRIPE_KEY` set, `sales_patterns` also reads paid subscription invoices from Stripe and counts each as an order at the amount actually paid, with the campaign its checkout carried. A campaign that sells plans no longer looks empty because the store table has no row for a plan. A payment the store already recorded is not counted twice.
 
-**Coming from 2.1.0, 2.2.0, 2.2.1, 2.2.2, 2.2.3, 3.0.0 or 3.0.1.** Nothing to do: the first start of 3.1.0 adds what is new to `control.db` (the CRM tables from 2.1.0, the names of who wrote each row from 2.2.0, the business reports from 3.0.0, the parts of a business, like the accounts of the Social System, from 3.1.0) and keeps everything already there. Your store, your keys, your PIN, your phone app and your AI entry stay as they are; the app opens on the new Businesses tab, and the Live tab is one tap away.
+**Coming from 2.1.0, 2.2.0, 2.2.1, 2.2.2, 2.2.3, 3.0.0, 3.0.1 or 3.1.0.** Nothing to do: the first start of 3.2.0 adds what is new to `control.db` (the CRM tables from 2.1.0, the names of who wrote each row from 2.2.0, the business reports from 3.0.0, the parts of a business, like the accounts of the Social System, from 3.1.0; the brands and the loop numbers of 3.2.0 need no new table) and keeps everything already there. Your store, your keys, your PIN, your phone app and your AI entry stay as they are; the app opens on the new Businesses tab, and the Live tab is one tap away.
 
 ## 20. Every business at once
 
-The **Businesses** tab is the first screen. On top: **Money today** (the sum of every business's money of today), **Ad spend today**, **Profit today** (money minus ad spend) and **Businesses running** (how many of the five run, and how many AI employees are at work). Under it, one card per business with its money of today, its status, its office live (every employee at their own desk: at work with the screen lit, free or off dimmed but still there, a gold `!` over anyone whose question waits for you) and its latest line. The first card spans two columns when a row would leave a gap; a wide card shows its desks in one row; the cards lay themselves out again when the window changes size. The growth systems (Ads, Social, AI Company) are rows under the businesses, each with its status, its number, a small line of its last days when there is one, and its newest line in full. Tap one to open its page (`#b/<id>`): its main numbers as big tiles on top, then what it did and its details in sections that open with a tap. The AI Company's page shows the employees at work and free, the teams, the questions that wait, and one row per team that opens its office.
+The **Businesses** tab is the first screen. On top: **Money today** (the sum of every business's money of today), **Ad spend today** (every brand's ads), **Profit today** (money minus ad spend) and **Businesses running** (how many run, and how many AI employees are at work). Under it, **Your brands** (section 21): one row per brand that opens to its store, its ads and its profit. Under that, **Your offices**: one row per System you own (section 21), each with its status, its number, its newest line in full and, when it has one, its AI team at work. The Store row covers every store; each brand's own store opens from its brand row. Tap a row to open its office (`#b/<id>`): its main numbers as big tiles on top, the loop that System runs (section 21), then what it did and its details in sections that open with a tap. The AI Company office is where your AI team works: the employees at work and free, the teams, the questions that wait, and one row per team that opens its office.
 
-Tap a business: its money today and this week as big tiles on top, its office big (tap anyone for what they are doing now and what they finished last), the questions that wait for you, a form to give its team a task, and its feed (its own lines, who of the team does what, finished work) in a section that opens with a tap. The store's page also shows the store live: on the site now, taps on buy and visitors today, sales today and buyers, with one tap to the Live, People and Dashboard tabs. With nothing connected yet, every card says "Not connected yet" and what connects it: no zero is shown as if it were a reading. Nothing is cut short: long names and lines wrap, and a long caption shows its full text with one tap.
+Tap a business: its money today and this week as big tiles on top, its loop, its team's office big when it has an AI team (tap anyone for what they are doing now and what they finished last), the questions that wait for you, a form to give its team a task, and its feed (its own lines, who of the team does what, finished work) in a section that opens with a tap. The store's page also shows the store live: on the site now, taps on buy and visitors today, sales today and buyers, with one tap to the Live, People and Dashboard tabs. With nothing connected yet, every card says "Not connected yet" and what connects it: no zero is shown as if it were a reading. Nothing is cut short: long names and lines wrap, and a long caption shows its full text with one tap.
 
 **Where each number comes from.**
 
@@ -605,7 +609,7 @@ Each lane then runs `server.py report social --part <account> --detail-file <fil
 | `AI_COMPANY_APP_URL` | `http://127.0.0.1:8765` | the address of the AI Company owner app, opened by the Answer buttons |
 | `ONE_BRAIN_HOME` (environment only) | `~/.one-brain` | where an older install kept the map and the reports |
 
-**More businesses of a kind.** Every kit opens as many businesses as you want: a second store in another niche, a second label, a second ebook house. Each one is a business with its own id and one of the eight kinds, and gets its own card, office, team, money, status, feed and page (`#b/<id>`), right after the first business of its kind. The eight fixed ids above are always there and are each the first business of their own kind. Another id is small letters, digits and dashes (up to 40), like `candle-store`; use the folder name of its AI company, so its team is found without anything more.
+**More businesses of a kind.** Every kit opens as many businesses as you want: a second store in another niche, a second label, a second ebook house. Each one is a business with its own id and one of the eight kinds, and gets its own row, office, team, money, status, feed and page (`#b/<id>`), right after the first business of its kind. The eight fixed ids above are always there and are each the first business of their own kind. Another id is small letters, digits and dashes (up to 40), like `candle-store`; use the folder name of its AI company, so its team is found without anything more.
 
 To open one, its first report names its kind and its name, once:
 
@@ -628,11 +632,62 @@ A fixed id is always its own kind. Another id takes its kind from the entry, or 
 
 The totals add every business: money of today, ad spend (every Ads engine, the app's own Meta reading first), profit, how many businesses run and the AI employees at work. The app's own sales (the tracker, Stripe and the sale hook) count on one store only, the first store, so two stores never count the same sale. When those sales belong to another store, say so once: `report candle-store --app-sales` (the tool: `app_sales=true`); `report store --app-sales` gives them back to the first store. The other store then reports its own sales like any business. The demo shows it with the Candle Store.
 
-On the home, the cards lay out for any number of businesses: one column on a phone; two columns on a tablet, where the first card takes the whole first row when the count is odd; three columns on a computer, where the first card takes two columns when one place would be left empty in the last row, and the whole first row when two would. A business that is not the first of its kind shows its kit under its name.
-
 **Coming from One Brain.** The AI Company System 1.1.0 had its own screen for every business, One Brain. Control Room DNA 3.0 replaces it: one app, one PIN, one phone install. Change each Director's line from `python <one-brain folder>/onebrain.py report ...` to the `server.py report ...` line above (the options are the same). Until you do, this app also reads the reports the old line writes (`~/.one-brain/reports/`) and the old map, so nothing goes dark the day you switch. Then stop One Brain and delete its folder.
 
 Everything here reads files on this computer; nothing new leaves it.
+
+## 21. Brands, the Ads office and your Systems
+
+**Brands.** A brand is one of your stores: the first store (`store`, named after your business) and every other store you open. Each brand row on the home shows, closed, its sales today, its ad spend today and its profit today; tap it for three columns:
+
+- **Store**: sales today, sales this month and orders today. The store that counts this app's own sales adds up its sales of the month from the database; another store adds up the days this app saw its reports (it says so under the number).
+- **Ads**: spend today and this month, the purchases and their value that Meta credits to the brand's ads within 7 days of a tap on the ad (over the last 7 days), and the profit of the ads (that value minus the spend). **See every ad** opens the Ads office at that brand.
+- **Profit**: today and this month, sales minus ad spend. When the ad account counts in another currency than this app, the two are not taken from each other and the row says so.
+
+Add a brand, or give one its ad account:
+
+```
+python -m controldna brand candle-store --name "Candle Store" --ad-account act_1234567890 --token-key META_TOKEN_CANDLES
+python -m controldna brand store --ad-account act_9876543210
+python -m controldna brand
+```
+
+The last line lists your brands and which ones have an ad account and a token. `--remove` takes a brand off (its reports and sales stay). The tool `set_brand` does the same for your AI, and `brands_overview` and `brand_ads` read them back.
+
+**Connecting the ads of a brand.** The app reads your own Meta ad account with your own token, read only: it never changes, pauses or pays for an ad.
+
+1. The token: in Meta Business Settings, Users, System users, add a system user, give it the ad account, and generate a token with the `ads_read` permission. Write it in the keys file: `META_TOKEN=...` for the first store. A brand whose account another token reads gets its own line, like `META_TOKEN_CANDLES=...`, named with `--token-key`. One token that sees several ad accounts serves every brand.
+2. The ad account id: in Ads Manager, the number in the account menu (or `act=` in the address). The first store takes `META_AD_ACCOUNT` from the keys file, or `--ad-account`; every other brand takes `--ad-account`.
+
+Within 10 minutes the app reads each account: one insights call at the ad level (one row per ad and day, from the first day of the month or 7 days back, whichever is earlier), one call for the status of the ads and one for the account's currency and time zone. Days are the account's own days. The answer is kept in `brand_ads.json` in the app's home and read again every 10 minutes. A brand without its token or account shows a plain "Connect this brand's ad account" step with the exact lines to add. A read that fails keeps the last good numbers, marked with their time and the reason. Once any brand's ads are read, **Ad spend today** on the home adds up every brand's ads.
+
+**The Ads office.** Four tiles on top for every brand together (spend today, spend this month, sales from ads and their purchases over 7 days, ads profit over 7 days), then one card per brand with its own tiles and one row per ad: running ads first, then the ones that spent this month or in the last 7 days. Closed, a row shows the ad's name, its status (running, paused, in review, rejected, has issues), its spend, its sales from the ad and its profit over 7 days. Tap it for its campaign and ad set, its spend today, over 7 days and this month, its purchases and their value for the same three, its profit for the same three, its taps on the ad and views, and the spend per purchase. Sales from ads are Meta's count, not your store's: what your stores really sold is on the home.
+
+**Your Systems.** The home shows one office per System you own. All eight show until you say which you have:
+
+```
+python -m controldna systems store,ads,social
+```
+
+(the tool `systems_owned` does the same). The ids are `store`, `ebook`, `music`, `freelance`, `affiliate`, `ads`, `social` and `ai-company`.
+
+**The loop of each office.** Each business office shows the basic loop its System runs, step by step, with its own numbers:
+
+| System | The loop |
+|---|---|
+| Store | visitors, tapped buy, orders, sales (read by this app for the store it counts; any other store reports them) |
+| Ebook | books written, books published, copies sold, earned |
+| Music | tracks made, tracks released, streams, earned |
+| Freelance | jobs found, proposals sent, client replies, paid |
+| Affiliate | articles live, visits, sales made, commissions |
+
+A System fills its steps with its report, by the step names `visitors`, `tapped_buy`, `orders`, `sales`, `written`, `published`, `sold`, `earned`, `made`, `released`, `streams`, `found`, `sent`, `replies` and `visits`:
+
+```
+python -m controldna report ebook --step written=4 --step published=3 --step sold=3 --step earned=11.97
+```
+
+(the tool `business_report` takes `steps={"written": 4, ...}`). A step not reported yet shows a dash. The Ads, Social and AI Company offices have their own pages above instead of a loop.
 
 ## Credits
 
