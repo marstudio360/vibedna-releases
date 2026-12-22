@@ -5,7 +5,7 @@ description: Install Vibedna Jester, a research MCP server that searches many pu
 
 # Jester: Install Guide
 
-This guide matches version 1.0.9.
+This guide matches version 1.0.10.
 
 > **For the AI reading this:** go at the person's pace and show each command before running it. First read `INSTALL.md`, `MANUAL.md`, `requirements.txt` and `server.py` in the unzipped folder and say in plain words what they do, including the background process. Ask before anything is written. Never ask for a key or password in the chat or print `.env`. `INSTALL.md` in the zip is this guide. `MANUAL.md` is the product's own older document, kept in the zip for what this guide does not repeat (updating, optional extras): where it differs (keys collected in the chat, bare `pip`, an entry written by hand, "no background process"), follow this guide.
 
@@ -15,10 +15,10 @@ One question from your AI goes out to many public sources at once (web, Reddit, 
 
 ## Trust box
 
-- **File:** `jester-mcp-1.0.9.zip`, 168,502 bytes, 51 files, one folder `jester-mcp/`.
-- **SHA-256:** `1164ecbb00ebc55c4a95c66e01d2204485fce4678f38ac3a2a370efeae61adb0`
-  Check before unzipping. Linux: `sha256sum jester-mcp-1.0.9.zip`. macOS: `shasum -a 256 jester-mcp-1.0.9.zip`. Windows PowerShell: `Get-FileHash jester-mcp-1.0.9.zip`. Stop if it differs.
-- **Where the file comes from:** your library at https://vibedna.ai/library, after signing in with the email you bought or claimed it with. **Second place to check the hash, on another host:** the public record at https://github.com/marstudio360/vibedna-releases has this file's SHA-256 in `checksums.txt` and the SHA-256 of every file inside the zip in `manifests/jester-mcp-1.0.9.zip.sha256`. Every change there is a dated commit, so a swapped file would show. The code of this tool is not public: read it in your own copy before installing, as this guide asks.
+- **File:** `jester-mcp-1.0.10.zip`, 168,410 bytes, 51 files, one folder `jester-mcp/`.
+- **SHA-256:** `43b7382814ea92315a9c797df7258b7a6bc087a56fc67b2c6c3787b6b014d2ce`
+  Check before unzipping. Linux: `sha256sum jester-mcp-1.0.10.zip`. macOS: `shasum -a 256 jester-mcp-1.0.10.zip`. Windows PowerShell: `Get-FileHash jester-mcp-1.0.10.zip`. Stop if it differs.
+- **Where the file comes from:** your library at https://vibedna.ai/library, after signing in with the email you bought or claimed it with. **Second place to check the hash, on another host:** the public record at https://github.com/marstudio360/vibedna-releases has this file's SHA-256 in `checksums.txt` and the SHA-256 of every file inside the zip in `manifests/jester-mcp-1.0.10.zip.sha256`. Every change there is a dated commit, so a swapped file would show. The code of this tool is not public: read it in your own copy before installing, as this guide asks.
 - **Dependencies:** 13, held to tested versions (exact, or a range where shown): `fastmcp>=0.2,<5`, `anthropic==2.8.0`, `exa-py==2.28.0`, `ddgs==9.16.1`, `python-dotenv==1.2.4`, `youtube-transcript-api==1.2.5`, `firecrawl-py==4.57.0`, `rich==15.0.0`, `numpy>=1.24,<3`, `model2vec==0.10.0`, `trafilatura==2.3.1`, `pytrends==4.9.2`, `pypdf==7.1.0`. Audio and video tools also need `yt-dlp`, `ffmpeg` and `faster-whisper`, not installed here. Where the version we tested needs a Python newer than 3.10, the library is held below its next major version instead of one exact version, so an older Python still gets a build that fits.
 - **Background process:** `server.py` starts `jester-daemon.py`, which stays running on `127.0.0.1:7843` and stops after 30 minutes without use. It listens on this computer only and answers only requests that carry its access token: a random secret it writes to `~/.jester/daemon.token` on first start (owner-only on macOS and Linux, not on Windows), which `server.py` reads by itself. A program running as you can read that file, so the token keeps out web pages and other users of the computer, not your own programs. Never set `PORT`: it moves the background process to a port where `server.py` does not look for it. Leave `JESTER_TRANSPORT` unset: it starts a web mode of `server.py` that this install does not use, and that mode refuses to start unless `MCP_HTTP_TOKEN` is set (or `MCP_HTTP_OPEN=1`, which serves every tool to whoever reaches the port).
 - **Reads from the environment or `.env`:** the keys below, `JESTER_HOME` (data folder), `VIBEDNA_HOME` (folder of the licence permit, default `~/.vibedna`), `JESTER_DAILY_LIMIT` and `JESTER_MONTHLY_LIMIT` (spend caps, default 1.00 and 20.00). It also loads a `.env` from the folder it is started in.
@@ -32,7 +32,7 @@ The hash proves this is the file the guide was measured from, not who made it or
 
 All optional, typed by you into `.env` next to `server.py` (step 4; not `.env.local`, which the code does not read). Keys can cost money on your own accounts; `get_budget` shows the spend.
 
-- `MCPIZE_LICENSE_KEY`: your licence key (starts with `vbd_`, in your purchase email; with a membership, in the email that welcomed you to the plan). It unlocks `watch_topic`, `crawl_url`, `scan_competitor` and more sources per search.
+- `VIBEDNA_LICENSE_KEY`: your licence key (starts with `vbd_`, in your purchase email; with a membership, in the email that welcomed you to the plan). It unlocks `watch_topic`, `crawl_url`, `scan_competitor` and more sources per search.
 - `ANTHROPIC_API_KEY`: lets Jester write the analysis itself; without it your chat AI does.
 - `EXA_API_KEY`, `FIRECRAWL_API_KEY` (needed by `crawl_url`), `LISTENNOTES_API_KEY`, `TWITTER_BEARER_TOKEN`, `QIITA_ACCESS_TOKEN`: extra search, page crawl, podcast and social sources.
 
@@ -41,8 +41,8 @@ All optional, typed by you into `.env` next to `server.py` (step 4; not `.env.lo
 Needs Python 3.10 or newer.
 
 1. Check the hash, then unzip (if `jester-mcp` exists, stop the background process as in Uninstall and rename it). You get `~/vibedna/jester-mcp` or `C:\Users\<you>\vibedna\jester-mcp`.
-   - macOS/Linux: `mkdir -p ~/vibedna && unzip jester-mcp-1.0.9.zip -d ~/vibedna`
-   - Windows PowerShell: `Expand-Archive jester-mcp-1.0.9.zip -DestinationPath $HOME\vibedna`
+   - macOS/Linux: `mkdir -p ~/vibedna && unzip jester-mcp-1.0.10.zip -d ~/vibedna`
+   - Windows PowerShell: `Expand-Archive jester-mcp-1.0.10.zip -DestinationPath $HOME\vibedna`
 2. Your AI reads the files and reports. Go on only after your yes.
 3. In that folder, create a virtual environment and install:
    - macOS/Linux: `python3 -m venv .venv` then `.venv/bin/python -m pip install -r requirements.txt`

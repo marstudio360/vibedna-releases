@@ -38,7 +38,7 @@ mcp = FastMCP("vault-mcp")
 
 # This copy's version. Bump it when packaging; check_for_update compares it against
 # what the site currently publishes, so an installed copy can tell it is behind.
-VERSION = "1.1.6"
+VERSION = "1.1.7"
 PRODUCT_SLUG = "vault"
 
 

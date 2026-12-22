@@ -5,7 +5,7 @@ description: Install Vibedna Vault, a local encrypted store for your API keys an
 
 # Vault: Install Guide
 
-This guide matches version 1.1.6.
+This guide matches version 1.1.7.
 
 This file is the install guide as published at https://vibedna.ai/installs/vault.md, without the zip's own size and checksum: a file cannot carry the checksum of the zip it sits in. Both are in the online guide and in the public record at https://github.com/marstudio360/vibedna-releases.
 
