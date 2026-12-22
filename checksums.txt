@@ -20,4 +20,4 @@ d152126ac5b39db0606257c05b0aaca09c739b4b52a925559dac51ba75db885f  post-engine-1.
 df2bf0e0ba356e8e036d59d1fda65d7e267c881edb2c666d29760a6f84e3142e  spotify-manager-mcp-1.2.5.zip
 e17c5db7aadf546c0ee76a0e359eac79c3ab83ca66bafc9cffa190d00e2679e2  unreal-vibe-mcp-1.0.4.zip
 e782f4d118cd2436e5275ac5e687dbe51c75e98d4cced1a8cddd2fe523c62265  viz-studio-mcp-1.1.5.zip
-c189176508312b1c9f86a0efbab510377eea2546749b0406a7b1c39baac92448  control-dna-3.2.0.zip
+7ebc079acda763bd8bdabc782175d4a2c587fdd054cf72d2344817cabfeba43d  control-dna-3.2.2.zip

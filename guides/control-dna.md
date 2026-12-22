@@ -1,13 +1,13 @@
 ---
 name: control-dna-install
-description: Install Control Room DNA, the control app for your online business plus the readings that measure it. It runs on your own computer or server and opens on your phone and PC: a live view of who is on your site right now (a control room board in a terminal look, or an animated pixel-art store), a live feed of sales, taps on buy, payments opened and left, leads and ad visitors, a dashboard with your monthly goal, sales, ads, visitors and health, phone alerts, and an MCP so your AI reads the same numbers. Paste this file into your AI chat and ask it to install it. Your AI follows the steps below, shows every change first, and asks before it writes anything.
+description: Install Control Room DNA, the one app to see and run every business you have: sales, ads, profit, customers and your AI team. It runs on your own computer or server and opens on your phone and PC, with an MCP so your AI reads the same numbers. Paste this file into your AI chat and ask it to install it. Your AI follows the steps below, shows every change first, and asks before it writes anything.
 ---
 
-# Control Room DNA 3.2.0: install
+# Control Room DNA 3.2.2: install
 
 Control Room DNA was called Control DNA until 2.0.0. Only the name you read changed: the folder `control-dna`, the Python package `controldna`, the home folder `~/.control-dna/`, the `CONTROL_DNA_*` names, the `control-dna` entry of your AI app, the tracker, the hooks and every address stay the same, so a copy you already set up keeps working as it is.
 
-Control Room DNA 3.2.0 is the one app and the one MCP to see and run every business you have at once. Its first screen, **Businesses**, shows the money of today from all your businesses, the ad spend and the profit, then **your brands** (each of your stores with its own Meta ad account: tap one for its sales today and this month, its ads and its profit) and **one office per System you own** (Store, Ads, Social, Ebook, Music, Freelance, Affiliate, AI Company), each with the basic loop that System runs and its own numbers. The Ads office shows every ad of every brand with its spend today, over 7 days and this month, the purchases Meta credits to it and its profit, read from your own ad account. The Social office shows every account with its followers, follow-backs, work done, best source pages and posting calendar. The AI Company office is where your AI team works: who is at their desk, what each one is doing, and the questions that wait for you. Each business tells the app how it is doing with one command line (sections 20 and 21).
+Control Room DNA 3.2.2 is the one app and the one MCP to see and run every business you have at once. Its first screen, **Businesses**, shows the money of today from all your businesses, the ad spend and the profit, then **your brands** (each of your stores with its own Meta ad account: tap one for its sales today and this month, its ads and its profit) and **one office per System you own** (Store, Ads, Social, Ebook, Music, Freelance, Affiliate, AI Company), each with the basic loop that System runs and its own numbers. The Ads office shows every ad of every brand with its spend today, over 7 days and this month, the purchases Meta credits to it and its profit, read from your own ad account. The Social office shows every account with its followers, follow-backs, work done, best source pages and posting calendar. The AI Company office is where your AI team works: who is at their desk, what each one is doing, and the questions that wait for you. Each business tells the app how it is doing with one command line (sections 20 and 21).
 
 It is still the live room of your store: a control app for your online store plus the readings that measure it, in one package. The app runs on your own computer or server and opens on your phone and PC: a live view of who is on your site right now, in one of two skins (a control room board in a dark monospace look, or an animated pixel-art store), a live feed of sales, taps on buy, payments opened and left, leads, ad visitors and your own posted lines, a dashboard grouped the way an owner looks at a business (Vision, To look at, Sales, Ads, Visitors, Emails, Customers, Costs, Achievements, Health), a People tab that keeps one record per customer (what they bought, what they did, your notes, tags and follow-ups, saved segments and a CSV download), custom pages, and phone alerts. Its MCP server gives your AI 50 tools: it sees every business at once and gives a team a task, reads the same numbers, answers the same questions the same way every day (real sales next to ad spend, where buyers leave the payment, which version of a test wins, what happened to people who left an email, how a list mail did), keeps your own notes on each customer, and builds what you look at: the dashboard layout, number cards fed by any script, lines on the live feed, alert rules, the pages of the phone app and its look and skin.
 
@@ -21,7 +21,7 @@ It works on its own: no other tool, account or service of ours is needed, and no
 control-dna/
   INSTALL.md            this guide
   START_PROMPT.md       the prompts to paste into your AI
-  VERSION               3.2.0
+  VERSION               3.2.2
   requirements.txt      the mcp package for the MCP server
   server.py             the MCP server (50 tools)
   license_gate.py       the licence check
@@ -555,7 +555,7 @@ For example: bought the shirt and never the bundle is `{"bought": "shirt", "not_
 
 **Plans count in sales per campaign (2.2.3).** With `STRIPE_KEY` set, `sales_patterns` also reads paid subscription invoices from Stripe and counts each as an order at the amount actually paid, with the campaign its checkout carried. A campaign that sells plans no longer looks empty because the store table has no row for a plan. A payment the store already recorded is not counted twice.
 
-**Coming from 2.1.0, 2.2.0, 2.2.1, 2.2.2, 2.2.3, 3.0.0, 3.0.1 or 3.1.0.** Nothing to do: the first start of 3.2.0 adds what is new to `control.db` (the CRM tables from 2.1.0, the names of who wrote each row from 2.2.0, the business reports from 3.0.0, the parts of a business, like the accounts of the Social System, from 3.1.0; the brands and the loop numbers of 3.2.0 need no new table) and keeps everything already there. Your store, your keys, your PIN, your phone app and your AI entry stay as they are; the app opens on the new Businesses tab, and the Live tab is one tap away.
+**Coming from 2.1.0, 2.2.0, 2.2.1, 2.2.2, 2.2.3, 3.0.0, 3.0.1, 3.1.0, 3.2.0 or 3.2.1.** Nothing to do: the first start of 3.2.2 adds what is new to `control.db` (the CRM tables from 2.1.0, the names of who wrote each row from 2.2.0, the business reports from 3.0.0, the parts of a business, like the accounts of the Social System, from 3.1.0; the brands and the loop numbers of 3.2.2 need no new table) and keeps everything already there. Your store, your keys, your PIN, your phone app and your AI entry stay as they are; the app opens on the new Businesses tab, and the Live tab is one tap away.
 
 ## 20. Every business at once
 
@@ -642,7 +642,7 @@ Everything here reads files on this computer; nothing new leaves it.
 
 - **Store**: sales today, sales this month and orders today. The store that counts this app's own sales adds up its sales of the month from the database; another store adds up the days this app saw its reports (it says so under the number).
 - **Ads**: spend today and this month, the purchases and their value that Meta credits to the brand's ads within 7 days of a tap on the ad (over the last 7 days), and the profit of the ads (that value minus the spend). **See every ad** opens the Ads office at that brand.
-- **Profit**: today and this month, sales minus ad spend. When the ad account counts in another currency than this app, the two are not taken from each other and the row says so.
+- **Profit**: today and this month, sales minus ad spend. An ad account in another currency is counted in the app's own currency at the day's rate, read once a day from a public exchange rate service; when no rate can be read, the two are not taken from each other and the row says so.
 
 Add a brand, or give one its ad account:
 
