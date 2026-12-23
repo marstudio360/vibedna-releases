@@ -5,7 +5,7 @@ description: Install the Content Studio MCP of Vibedna Motion DNA, which lets yo
 
 # Motion DNA Content Studio MCP: Install Guide
 
-This guide matches version 1.3.10.
+This guide matches version 1.3.11.
 
 This file is the install guide as published at https://vibedna.ai/installs/content-studio.md, without the zip's own size and checksum: a file cannot carry the checksum of the zip it sits in. Both are in the online guide and in the public record at https://github.com/marstudio360/vibedna-releases.
 
@@ -19,16 +19,16 @@ The free tier renders at 1080px with a small badge. A Pro key removes the badge 
 
 ## Trust box
 
-- **File:** `social-content-studio-mcp-1.3.10.zip`, size in the online guide, 11 files, with no top folder inside: unzip into a new folder.
+- **File:** `social-content-studio-mcp-1.3.11.zip`, size in the online guide, 11 files, with no top folder inside: unzip into a new folder.
 - **SHA-256:** `not printed inside the zip, see the online guide`. Check before unzipping; stop if it differs:
-  - Linux: `sha256sum social-content-studio-mcp-1.3.10.zip`
-  - macOS: `shasum -a 256 social-content-studio-mcp-1.3.10.zip`
-  - Windows PowerShell: `Get-FileHash social-content-studio-mcp-1.3.10.zip`
-- **Where the file comes from:** your library at https://vibedna.ai/library, after signing in with the email you bought or claimed it with. **Second place to check the hash, on another host:** the public record at https://github.com/marstudio360/vibedna-releases has this file's SHA-256 in `checksums.txt` and the SHA-256 of every file inside the zip in `manifests/social-content-studio-mcp-1.3.10.zip.sha256`. Every change there is a dated commit, so a swapped file would show. The full code of this version is public there, in `source/content-studio/`: it can be read before anything is downloaded.
+  - Linux: `sha256sum social-content-studio-mcp-1.3.11.zip`
+  - macOS: `shasum -a 256 social-content-studio-mcp-1.3.11.zip`
+  - Windows PowerShell: `Get-FileHash social-content-studio-mcp-1.3.11.zip`
+- **Where the file comes from:** your library at https://vibedna.ai/library, after signing in with the email you bought or claimed it with. **Second place to check the hash, on another host:** the public record at https://github.com/marstudio360/vibedna-releases has this file's SHA-256 in `checksums.txt` and the SHA-256 of every file inside the zip in `manifests/social-content-studio-mcp-1.3.11.zip.sha256`. Every change there is a dated commit, so a swapped file would show. The full code of this version is public there, in `source/content-studio/`: it can be read before anything is downloaded.
 - **Dependencies, held to tested versions (exact, or a range where shown):** `mcp==1.30.0`, `Pillow>=10.0.0,<14`. Optional, not in the requirements file: ffmpeg (reels, video) and Playwright (generative backgrounds, `studio_render_video`, `campaign_render`; a reel is encoded by Google Chrome when it is installed, or by the browser named in `STUDIO_RENDER_BROWSER`). Where the version we tested needs a Python newer than 3.10, the library is held below its next major version instead of one exact version, so an older Python still gets a build that fits.
-- **Settings it reads from the environment, all optional:** `CONTENT_STUDIO_LICENSE` (Pro key); `PEXELS_API_KEY`, `UNSPLASH_ACCESS_KEY`, `PIXABAY_API_KEY` (stock photos); `MOTION_DNA_KEY` (read in place of the Pro key by the campaign tool, when set); `STUDIO_URL`, `STUDIO_TOKEN`, `STUDIO_RENDER_URL`, `STUDIO_RENDER_BROWSER` (a hosted web editor and the browser that renders); folder overrides `POST_ENGINE_OUT`, `POST_ENGINE_FONTS`, `POST_ENGINE_LIBRARY`, `POST_ENGINE_EFFECTS`, `CONTENT_STUDIO_HOME`; `FFMPEG_BIN`, `FFPROBE_BIN`.
+- **Settings it reads from the environment, all optional:** `CONTENT_STUDIO_LICENSE` (your licence key: Motion DNA, the Social System, a bundle that carries it or a membership); `PEXELS_API_KEY`, `UNSPLASH_ACCESS_KEY`, `PIXABAY_API_KEY` (stock photos); `MOTION_DNA_KEY` (read in place of the Pro key by the campaign and `studio_*` tools, when set); `STUDIO_URL`, `STUDIO_TOKEN`, `STUDIO_RENDER_URL`, `STUDIO_RENDER_BROWSER` (a hosted web editor and the browser that renders); folder overrides `POST_ENGINE_OUT`, `POST_ENGINE_FONTS`, `POST_ENGINE_LIBRARY`, `POST_ENGINE_EFFECTS`, `CONTENT_STUDIO_HOME`; `FFMPEG_BIN`, `FFPROBE_BIN`.
 - **Files it writes:** `~/.post-engine/` (renders in `out/`, created at start; fonts, image library, `effects.py`), `~/.content-studio/` (your brands and templates), and any output path you pass to a tool.
-- **Network:** vibedna.ai for `check_for_update` (asks for a version number), sample photos, the `studio_*` tools (with your `STUDIO_TOKEN`) and, only when a Pro key is set, the licence check, which sends that key. `campaign_render` and `studio_render_video` read your own pieces from vibedna.ai/api/motion/v1 and send that same key in a header to do it; the page that draws them is vibedna.ai/studio-render, opened in a browser with no window. api.openverse.org for stock photos without a key; api.pexels.com, api.unsplash.com and pixabay.com only with your own key. studio.vibedna.ai for generative backgrounds, through Playwright. Any image or font address you give a tool.
+- **Network:** vibedna.ai for `check_for_update` (asks for a version number), sample photos, the `studio_*` tools (with your licence key, or a `STUDIO_TOKEN` if you run your own editor) and, only when a Pro key is set, the licence check, which sends that key. `campaign_render` and `studio_render_video` read your own pieces from vibedna.ai/api/motion/v1 and send that same key in a header to do it; the page that draws them is vibedna.ai/studio-render, opened in a browser with no window. api.openverse.org for stock photos without a key; api.pexels.com, api.unsplash.com and pixabay.com only with your own key. studio.vibedna.ai for generative backgrounds, through Playwright. Any image or font address you give a tool.
 - **Never:** no code was found that posts to a social account. It reads system fonts and files whose path you pass.
 
 **Limits.** The hash proves your file is the one this guide describes, not that the code is safe: that is why your AI reads it first. What vibedna.ai does with a request cannot be checked from the zip.
@@ -50,14 +50,14 @@ Needs Python 3.10 or newer.
    macOS/Linux:
    ```bash
    mkdir -p ~/vibedna
-   unzip social-content-studio-mcp-1.3.10.zip -d ~/vibedna/content-studio
+   unzip social-content-studio-mcp-1.3.11.zip -d ~/vibedna/content-studio
    cd ~/vibedna/content-studio
    python3 -m venv .venv
    .venv/bin/python -m pip install -r requirements.txt
    ```
    Windows PowerShell (`$env:USERPROFILE` is `C:\Users\<you>`):
    ```powershell
-   Expand-Archive social-content-studio-mcp-1.3.10.zip -DestinationPath "$env:USERPROFILE\vibedna\content-studio"
+   Expand-Archive social-content-studio-mcp-1.3.11.zip -DestinationPath "$env:USERPROFILE\vibedna\content-studio"
    cd "$env:USERPROFILE\vibedna\content-studio"
    py -m venv .venv
    .venv\Scripts\python.exe -m pip install -r requirements.txt

@@ -132,7 +132,7 @@ block only if they ask for what they do):
 - `POST_ENGINE_EFFECTS`: the custom-effects file (default `~/.post-engine/effects.py`).
 - `FFMPEG_BIN` / `FFPROBE_BIN`: ffmpeg and ffprobe paths if they are not on PATH.
 - `PEXELS_API_KEY` / `UNSPLASH_ACCESS_KEY` / `PIXABAY_API_KEY`: optional stock photo sources.
-- `STUDIO_URL` + `STUDIO_TOKEN`: only when connecting to a hosted web editor (see below).
+- `STUDIO_URL` + `STUDIO_TOKEN`: only when you run your own copy of the web editor (see below).
 
 ### Step 4. Make a first post (this only writes an image file)
 
@@ -288,10 +288,11 @@ same template renders in any brand's look. Brand names are not case-sensitive (`
 answers to `biso`), and asking for a brand that is not installed returns an error that lists the
 installed ones. Out of the box there is a neutral `default` and the four style packs.
 
-**Connect to a hosted web editor (optional):** if you run the Content Studio web editor, set
-`STUDIO_URL` + `STUDIO_TOKEN` and the `studio_*` tools drive it live (`studio_apply_template`,
-`studio_set`, `studio_set_layer`, `studio_add_layer`, `studio_get`, `studio_render`). Without
-it, ignore these: the render tools above are fully standalone.
+**Your pieces in the web editor:** with `CONTENT_STUDIO_LICENSE` set, the `studio_*` tools save, list and
+change pieces in your own space at vibedna.ai/creator-studio (sign in there with the email you bought with) (`studio_apply_template`,
+`studio_set`, `studio_set_layer`, `studio_add_layer`, `studio_get`, `studio_render`). If you
+run your own copy of the editor, set `STUDIO_URL` + `STUDIO_TOKEN` instead. The render tools above are
+fully standalone.
 
 ## Updating
 

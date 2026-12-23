@@ -32,7 +32,7 @@ paid tools, read the code in your own copy first, which is what each install gui
 | ads-system | `ads-system-2.0.1.zip` | 589,797 | 99 | no (paid tool): checksums and file list only |
 | ai-company-system | `ai-company-system-1.1.1.zip` | 400,568 | 109 | no (paid tool): checksums and file list only |
 | ai-music-label-system | `AI-Music-Label-System-1.2.3.zip` | 147,748 | 4 | no (paid tool): checksums and file list only |
-| content-studio | `social-content-studio-mcp-1.3.10.zip` | 108,675 | 11 | yes, in `source/content-studio/` |
+| content-studio | `social-content-studio-mcp-1.3.11.zip` | 108,254 | 11 | yes, in `source/content-studio/` |
 | control-dna | `control-dna-4.1.1.zip` | 483,334 | 58 | no (paid tool): checksums and file list only |
 | cover-studio | `cover-studio-mcp-1.1.7.zip` | 77,744 | 14 | no (paid tool): checksums and file list only |
 | ebook-forge | `ebook-forge-mcp-1.2.6.zip` | 231,999 | 62 | no (paid tool): checksums and file list only |

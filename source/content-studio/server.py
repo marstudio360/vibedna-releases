@@ -36,7 +36,7 @@ _OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 # This copy's version. Bump it when packaging; check_for_update compares it against
 # what the site currently publishes, so an installed copy can tell it is behind.
-VERSION = "1.3.10"
+VERSION = "1.3.11"
 PRODUCT_SLUG = "post-engine-mcp"
 
 
@@ -698,8 +698,7 @@ def add_font(url: str, name: str = "", share: bool = False) -> str:
         studio = os.environ.get("STUDIO_URL", "https://vibedna.ai").rstrip("/")
         data = json.dumps({"name": font_name, "ext": ext.lstrip("."), "b64": b64}).encode()
         req = urllib.request.Request(studio + "/api/studio/fonts", method="POST", data=data,
-                                     headers={"Content-Type": "application/json",
-                                              "x-studio-token": os.environ.get("STUDIO_TOKEN", "")})
+                                     headers=_studio_headers())
         with urllib.request.urlopen(req, timeout=30) as r:
             r.read()
         msg += " Also uploaded to the editor (shows in the live preview when connected)."
@@ -787,8 +786,7 @@ def add_effect(name: str, kind: str, python: str, js: str = "") -> str:
             base = os.environ.get("STUDIO_URL", "https://vibedna.ai").rstrip("/")
             data = json.dumps({"name": name, "kind": kind, "js": js}).encode()
             req = urllib.request.Request(base + "/api/studio/effects", method="POST", data=data,
-                                         headers={"Content-Type": "application/json",
-                                                  "x-studio-token": os.environ.get("STUDIO_TOKEN", "")})
+                                         headers=_studio_headers())
             with urllib.request.urlopen(req, timeout=20) as r:
                 r.read()
             msg += " JS twin pushed to the editor (it shows live when the editor is connected)."
@@ -805,12 +803,19 @@ def _studio_url():
     return os.environ.get("STUDIO_URL", "https://vibedna.ai").rstrip("/") + "/api/studio/state"
 
 
+def _studio_headers():
+    """Sign in to the studio as every other tool here does: the company token, else the buyer's own licence key."""
+    h = _motion_headers()
+    if h is None:
+        raise RuntimeError("no key: set CONTENT_STUDIO_LICENSE to your licence key (it is in your purchase email and at https://vibedna.ai/library), then restart your AI app")
+    return {"Content-Type": "application/json", **h}
+
+
 def _studio_req(method, body=None):
     import urllib.request, urllib.error
-    tok = os.environ.get("STUDIO_TOKEN", "")
     data = json.dumps(body).encode() if body is not None else None
     req = urllib.request.Request(_studio_url(), method=method, data=data,
-                                 headers={"Content-Type": "application/json", "x-studio-token": tok})
+                                 headers=_studio_headers())
     with urllib.request.urlopen(req, timeout=20) as r:
         return json.loads(r.read() or b"null")
 
@@ -821,7 +826,7 @@ def studio_get() -> str:
     try:
         return json.dumps(_studio_req("GET"), indent=2, ensure_ascii=False)
     except Exception as e:
-        return f"error: {e} (set STUDIO_TOKEN, and STUDIO_URL if not vibedna.ai)"
+        return f"error: {e}"
 
 
 @mcp.tool()
@@ -965,10 +970,9 @@ def _projects_url():
 
 def _projects_req(method, body=None, query=""):
     import urllib.request
-    tok = os.environ.get("STUDIO_TOKEN", "")
     data = json.dumps(body).encode() if body is not None else None
     req = urllib.request.Request(_projects_url() + query, method=method, data=data,
-                                 headers={"Content-Type": "application/json", "x-studio-token": tok})
+                                 headers=_studio_headers())
     with urllib.request.urlopen(req, timeout=25) as r:
         return json.loads(r.read() or b"null")
 
@@ -984,7 +988,7 @@ def studio_list_projects() -> str:
                                          "  [%s]" % p["kind"] if p.get("kind") else "")
                          for p in ps)
     except Exception as e:
-        return f"error: {e} (set STUDIO_TOKEN, and STUDIO_URL if not vibedna.ai)"
+        return f"error: {e}"
 
 
 @mcp.tool()
@@ -1067,7 +1071,7 @@ def studio_feed_set(drip: str = "", view: str = "") -> str:
         r = _studio_req("POST", {"feed": feed})
         return f"studio feed set to {feed} (version {r.get('version')})"
     except Exception as e:
-        return f"error: {e} (set STUDIO_TOKEN, and STUDIO_URL if not vibedna.ai)"
+        return f"error: {e}"
 
 
 @mcp.tool()
