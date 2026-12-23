@@ -47,7 +47,7 @@ paid tools, read the code in your own copy first, which is what each install gui
 | post-engine | `post-engine-1.0.2.zip` | 13,749 | 4 | no (paid tool): checksums and file list only |
 | social-brain | `social-brain-mcp-1.12.20.zip` | 642,255 | 37 | no (paid tool): checksums and file list only |
 | spotify-manager | `spotify-manager-mcp-1.2.6.zip` | 57,871 | 11 | no (paid tool): checksums and file list only |
-| store-system | `store-system-1.2.2.zip` | 1,136,030 | 267 | no (paid tool): checksums and file list only |
+| store-system | `store-system-1.2.3.zip` | 1,346,912 | 279 | no (paid tool): checksums and file list only |
 | unity | `unity-vibe-mcp-1.0.4.zip` | 38,763 | 5 | no (paid tool): checksums and file list only |
 | unreal | `unreal-vibe-mcp-1.0.4.zip` | 29,708 | 5 | no (paid tool): checksums and file list only |
 | vault | `vault-mcp-1.1.7.zip` | 30,149 | 10 | yes, in `source/vault/` |
