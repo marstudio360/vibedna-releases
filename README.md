@@ -29,7 +29,7 @@ paid tools, read the code in your own copy first, which is what each install gui
 
 | Tool | File | Bytes | Files | Source here |
 |---|---|---|---|---|
-| ads-system | `ads-system-2.0.0.zip` | 583,561 | 98 | no (paid tool): checksums and file list only |
+| ads-system | `ads-system-2.0.1.zip` | 589,797 | 99 | no (paid tool): checksums and file list only |
 | ai-company-system | `ai-company-system-1.1.1.zip` | 400,568 | 109 | no (paid tool): checksums and file list only |
 | ai-music-label-system | `AI-Music-Label-System-1.2.3.zip` | 147,748 | 4 | no (paid tool): checksums and file list only |
 | content-studio | `social-content-studio-mcp-1.3.10.zip` | 108,675 | 11 | yes, in `source/content-studio/` |
