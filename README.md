@@ -36,7 +36,7 @@ paid tools, read the code in your own copy first, which is what each install gui
 | control-dna | `control-dna-4.1.1.zip` | 483,334 | 58 | no (paid tool): checksums and file list only |
 | cover-studio | `cover-studio-mcp-1.1.7.zip` | 77,744 | 14 | no (paid tool): checksums and file list only |
 | ebook-forge | `ebook-forge-mcp-1.2.6.zip` | 231,999 | 62 | no (paid tool): checksums and file list only |
-| ebook-system | `Ebook-System-1.2.7.zip` | 257,609 | 64 | no (paid tool): checksums and file list only |
+| ebook-system | `Ebook-System-1.2.8.zip` | 257,146 | 64 | no (paid tool): checksums and file list only |
 | email-dna | `email-dna-2.3.0.zip` | 166,067 | 40 | no (paid tool): checksums and file list only |
 | game-assets | `game-assets-mcp-1.0.6.zip` | 61,803 | 15 | yes, in `source/game-assets/` |
 | godot | `godot-vibe-mcp-1.1.8.zip` | 70,350 | 7 | no (paid tool): checksums and file list only |
