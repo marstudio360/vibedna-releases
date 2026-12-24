@@ -3,7 +3,7 @@ name: control-dna-install
 description: Install Control Room DNA, the one app to see and run every business you have: sales, ads, profit, customers and your AI team. It runs on your own computer or server and opens on your phone and PC. Paste this file into your AI chat after you download it: your AI checks the file, then follows the full guide inside, shows every change first, and asks before it writes anything.
 ---
 
-# Control Room DNA 4.0.0: install
+# Control Room DNA 4.1.2: install
 
 The full guide is inside your download, in the file `INSTALL.md`, next to the prompts for your AI (`START_PROMPT.md`). This page gets you there.
 
@@ -22,12 +22,12 @@ Open https://vibedna.ai/library, sign in with the email you bought with and tap 
 
 ## 3. Check the file
 
-The file is `control-dna-4.0.0.zip`. Its sha256 must be the one listed at https://vibedna.ai/installs/checksums.txt
+The file is `control-dna-4.1.2.zip`. Its sha256 must be the one listed at https://vibedna.ai/installs/checksums.txt
 
 ```
-Windows:  certutil -hashfile control-dna-4.0.0.zip SHA256
-Mac:      shasum -a 256 control-dna-4.0.0.zip
-Linux:    sha256sum control-dna-4.0.0.zip
+Windows:  certutil -hashfile control-dna-4.1.2.zip SHA256
+Mac:      shasum -a 256 control-dna-4.1.2.zip
+Linux:    sha256sum control-dna-4.1.2.zip
 ```
 
 If it is different, delete the file and download it again.
